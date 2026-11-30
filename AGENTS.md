@@ -7,7 +7,7 @@ Canonical brief. Update when decisions change.
 Conversion-focused static marketing site for **Gibraltar Speakers Toastmasters Club** (#7961326).
 
 **Primary CTAs:** email `info@gibraltarspeakers.com` and WhatsApp community invite.
-**Hosting:** Unraid Docker (nginx :8080) + Cloudflare Tunnel → `www.gibraltarspeakers.com`.
+**Hosting:** Unraid Docker (nginx :8080) + Cloudflare Tunnel container `gibspeakerscloudflare` → `www.gibraltarspeakers.com`.
 
 ## Stack
 

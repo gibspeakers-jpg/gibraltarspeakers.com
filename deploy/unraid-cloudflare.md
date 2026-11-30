@@ -2,44 +2,79 @@
 
 **Redeploying after a content change?** Use the copy-paste checklist: [unraid-redeploy.md](./unraid-redeploy.md).
 
-This site is a static Astro build served by nginx on port **8080**. It is designed to sit behind a Cloudflare Tunnel (or Unraid Cloudflare Tunnel plugin) without GitHub Pages.
+This site is a static Astro build served by nginx on port **8080**. Cloudflare Tunnel runs as Docker container **`gibspeakerscloudflare`** (autostart via `restart: unless-stopped`).
 
 **Canonical URL:** `https://www.gibraltarspeakers.com` (used in sitemap, OG, and `<link rel="canonical">`).
 
-## 1. Build and run the container
+## 1. Tunnel token (required)
 
-On the Unraid host (or any Docker host):
+In Cloudflare Zero Trust → Networks → Tunnels:
+
+1. Create (or reuse) a tunnel for this Unraid host.
+2. Copy the connector **token** (Docker install command shows `--token …`).
+3. On the Unraid host:
 
 ```bash
-cd /path/to/gibraltarspeakers.com
+cd /mnt/user/appdata/gibraltarspeakers.com
+cp -n .env.example .env
+# Edit .env and set:
+# TUNNEL_TOKEN=eyJ…   # paste your token; never commit .env
+```
+
+Compose refuses to start `gibspeakerscloudflare` until `TUNNEL_TOKEN` is set.
+
+## 2. Build and run (site + tunnel)
+
+```bash
+cd /mnt/user/appdata/gibraltarspeakers.com
 docker compose up -d --build
 ```
+
+This starts:
+
+| Container               | Role                                      | Autostart          |
+| ----------------------- | ----------------------------------------- | ------------------ |
+| `gibraltar-speakers`    | nginx static site on host port 1212→8080  | `unless-stopped`   |
+| `gibspeakerscloudflare` | `cloudflare/cloudflared` tunnel connector | `unless-stopped`   |
 
 Check locally:
 
 ```bash
 curl -sS http://127.0.0.1:1212/healthz   # → ok
 curl -sSI http://127.0.0.1:1212/ | head  # → 200, text/html
+docker ps --filter name=gibspeakerscloudflare --format '{{.Names}} {{.Status}}'
+docker logs gibspeakerscloudflare --tail 30
 ```
 
-## 2. Cloudflare Tunnel
+### Equivalent `docker run` (if not using compose for the tunnel)
 
-In Zero Trust → Networks → Tunnels:
+Prefer compose. If you must run the connector alone on the same Docker network:
 
-1. Create (or reuse) a tunnel connected to your Unraid box.
-2. Add a public hostname:
-   - **Hostname:** `www.gibraltarspeakers.com`
-   - **Service:** `http://gibraltar-speakers:8080` if cloudflared shares the `gibraltar-speakers-web` Docker network
-   - Or `http://HOST_IP:1212` if the tunnel runs outside that network
-3. TLS terminates at Cloudflare. The container speaks plain HTTP on 8080.
+```bash
+docker run -d \
+  --name gibspeakerscloudflare \
+  --restart unless-stopped \
+  --network gibraltar-speakers-web \
+  -e TUNNEL_TOKEN='PASTE_TOKEN_HERE' \
+  cloudflare/cloudflared:latest \
+  tunnel --no-autoupdate run
+```
 
-## 3. DNS — www vs apex
+## 3. Public hostname in Cloudflare
+
+In the tunnel’s Public Hostname settings:
+
+1. **Hostname:** `www.gibraltarspeakers.com`
+2. **Service:** `http://gibraltar-speakers:8080` (same `gibraltar-speakers-web` network as `gibspeakerscloudflare`)
+3. TLS terminates at Cloudflare. The site container speaks plain HTTP on 8080.
+
+## 4. DNS — www vs apex
 
 DNS is on Cloudflare. Prefer **www as canonical** (already baked into the build).
 
 **Option A — www primary (recommended)**
 
-- Tunnel public hostname: `www.gibraltarspeakers.com` → `http://…:8080`
+- Tunnel public hostname: `www.gibraltarspeakers.com` → `http://gibraltar-speakers:8080`
 - Cloudflare DNS: `www` proxied to the tunnel
 - Apex `gibraltarspeakers.com`: either a second tunnel hostname to the same service **plus** a Redirect Rule apex → `https://www.gibraltarspeakers.com`, or Cloudflare “Redirect traffic from root to www”
 
@@ -51,14 +86,14 @@ DNS is on Cloudflare. Prefer **www as canonical** (already baked into the build)
 
 Until that choice is locked, keep Option A and the current `www` canonical.
 
-## 4. Rebuild after content edits
+## 5. Rebuild after content edits
 
 Pull latest `main`, then force a clean image rebuild (Docker layer cache can otherwise keep an old Astro `dist/`):
 
 ```bash
-cd /path/to/gibraltarspeakers.com
+cd /mnt/user/appdata/gibraltarspeakers.com
 git fetch origin && git checkout main && git pull --ff-only origin main
-git rev-parse --short HEAD   # expect baad1b0 or newer
+git rev-parse --short HEAD
 docker compose build --no-cache
 docker compose up -d --force-recreate
 ```
@@ -67,16 +102,18 @@ docker compose up -d --force-recreate
 
 ```bash
 curl -sS http://127.0.0.1:1212/ | grep -o 'name="site-version" content="[^"]*"'
-# expect: name="site-version" content="1.0.4" (or newer)
+# expect: name="site-version" content="1.0.7" (or newer)
 
 curl -sS http://127.0.0.1:1212/ | grep -E 'Marbella|Room 2|90 minutes' || echo 'old strings gone'
 curl -sS http://127.0.0.1:1212/ | grep -o 'About an hour' | head -1
+docker ps --filter name=gibspeakerscloudflare --format '{{.Names}} {{.Status}}'
 ```
 
-If localhost looks correct but `www.gibraltarspeakers.com` does not, the tunnel is pointing at another container/port, or purge Cloudflare cache for `/`.
+If localhost looks correct but `www.gibraltarspeakers.com` does not, check `docker logs gibspeakerscloudflare`, confirm the public hostname targets `http://gibraltar-speakers:8080`, or purge Cloudflare cache for `/`.
 
-## 5. Why this works with Cloudflare Tunnel
+## 6. Why this works with Cloudflare Tunnel
 
 - Relative asset URLs — no hardcoded Pages origins in HTML
 - Canonical / OG / sitemap use `www.gibraltarspeakers.com`
 - nginx on **8080** with `/healthz` for Unraid / cloudflared health checks
+- `gibspeakerscloudflare` shares the `gibraltar-speakers-web` network and restarts automatically after host reboot

@@ -24,12 +24,15 @@ npm run preview
 ## Unraid + Cloudflare Tunnel
 
 ```bash
+cp -n .env.example .env
+# Set TUNNEL_TOKEN in .env (Cloudflare Zero Trust tunnel token)
 docker compose up -d --build
 # Site: http://HOST:1212
 # Health: http://HOST:1212/healthz
+# Tunnel container: gibspeakerscloudflare (autostart)
 ```
 
-Point the Cloudflare Tunnel public hostname `www.gibraltarspeakers.com` at `http://gibraltar-speakers:8080` (or the published host port).
+Point the Cloudflare Tunnel public hostname `www.gibraltarspeakers.com` at `http://gibraltar-speakers:8080` on network `gibraltar-speakers-web`.
 
 - **Redo / update deploy (copy-paste):** [deploy/unraid-redeploy.md](./deploy/unraid-redeploy.md)
 - Tunnel / DNS notes: [deploy/unraid-cloudflare.md](./deploy/unraid-cloudflare.md)

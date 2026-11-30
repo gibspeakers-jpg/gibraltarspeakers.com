@@ -1,12 +1,10 @@
 # Unraid / local: static site behind Cloudflare Tunnel.
 #
 # Typical Unraid flow:
-# 1. docker compose up -d --build
-# 2. Point a Cloudflare Tunnel public hostname (www.gibraltarspeakers.com)
-#    to http://gibraltar-speakers:8080 on the same Docker network,
-#    OR http://HOST_IP:1212 if cloudflared runs elsewhere on the LAN.
-#
-# Optional: uncomment the cloudflared service and set TUNNEL_TOKEN.
+# 1. Copy .env.example → .env and set TUNNEL_TOKEN (Cloudflare Zero Trust tunnel token)
+# 2. docker compose up -d --build
+# 3. Public hostname www.gibraltarspeakers.com → http://gibraltar-speakers:8080
+#    on the shared gibraltar-speakers-web network (via gibspeakerscloudflare).
 
 services:
   gibraltar-speakers:
@@ -22,18 +20,19 @@ services:
     networks:
       - web
 
-  # Optional sidecar when you prefer docker-managed cloudflared over the Unraid plugin.
-  # cloudflared:
-  #   image: cloudflare/cloudflared:latest
-  #   container_name: gibraltar-speakers-tunnel
-  #   restart: unless-stopped
-  #   command: tunnel --no-autoupdate run
-  #   environment:
-  #     TUNNEL_TOKEN: ${TUNNEL_TOKEN}
-  #   networks:
-  #     - web
-  #   depends_on:
-  #     - gibraltar-speakers
+  # Autostart Cloudflare Tunnel sidecar (container name: gibspeakerscloudflare).
+  # Requires TUNNEL_TOKEN in .env — do not commit the token.
+  gibspeakerscloudflare:
+    image: cloudflare/cloudflared:latest
+    container_name: gibspeakerscloudflare
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env (Cloudflare tunnel token)}
+    networks:
+      - web
+    depends_on:
+      - gibraltar-speakers
 
 networks:
   web:
