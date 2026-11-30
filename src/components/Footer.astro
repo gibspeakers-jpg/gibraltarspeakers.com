@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "../assets/images/toastmasters-international.png";
 import SocialRow from "./SocialRow.astro";
-import { club, links } from "../data/site";
+import { club, costs, links } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -41,6 +41,9 @@ const year = new Date().getFullYear();
         Quick links
       </h2>
       <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href={costs.scheduleHref} class="hover:text-happy">{costs.scheduleLabel}</a>
+        </li>
         <li>
           <a href={links.email.href} class="hover:text-happy">Email {links.email.display}</a>
         </li>

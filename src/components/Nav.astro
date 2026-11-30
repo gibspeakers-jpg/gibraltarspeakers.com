@@ -1,12 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/images/toastmasters-international.png";
-import { club, links, nav } from "../data/site";
+import { club, costs, links, nav } from "../data/site";
+
+const onHome = Astro.url.pathname === "/" || Astro.url.pathname === "";
+const homePrefix = onHome ? "" : "/";
+const logoHref = onHome ? "#top" : "/";
 ---
 
 <header class="sticky top-0 z-40 border-b border-slate-200/60 bg-[--color-paper]/90 backdrop-blur">
   <nav class="container mx-auto flex items-center justify-between gap-4 py-3">
-    <a href="#top" class="flex items-center gap-3" aria-label={club.name}>
+    <a href={logoHref} class="flex items-center gap-3" aria-label={club.name}>
       <Image
         src={logo}
         alt="Toastmasters International"
@@ -26,7 +30,7 @@ import { club, links, nav } from "../data/site";
         nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={`${homePrefix}${item.href}`}
               class="text-sm font-semibold text-slate-700 transition-colors hover:text-maroon"
             >
               {item.label}
@@ -34,6 +38,18 @@ import { club, links, nav } from "../data/site";
           </li>
         ))
       }
+      <li>
+        <a
+          href={costs.scheduleHref}
+          class:list={[
+            "text-sm font-semibold transition-colors hover:text-maroon",
+            Astro.url.pathname.startsWith("/membership") ? "text-maroon" : "text-slate-700",
+          ]}
+          aria-current={Astro.url.pathname.startsWith("/membership") ? "page" : undefined}
+        >
+          {costs.scheduleLabel}
+        </a>
+      </li>
     </ul>
 
     <a href={links.email.href} class="hidden btn-primary sm:inline-flex"> Visit a meeting </a>
@@ -64,7 +80,7 @@ import { club, links, nav } from "../data/site";
         nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={`${homePrefix}${item.href}`}
               class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-100 hover:text-maroon"
               data-nav-link
             >
@@ -73,6 +89,19 @@ import { club, links, nav } from "../data/site";
           </li>
         ))
       }
+      <li>
+        <a
+          href={costs.scheduleHref}
+          class:list={[
+            "block rounded-md px-3 py-2 text-base font-semibold hover:bg-slate-100 hover:text-maroon",
+            Astro.url.pathname.startsWith("/membership") ? "text-maroon" : "text-slate-700",
+          ]}
+          aria-current={Astro.url.pathname.startsWith("/membership") ? "page" : undefined}
+          data-nav-link
+        >
+          {costs.scheduleLabel}
+        </a>
+      </li>
       <li class="pt-2">
         <a href={links.email.href} class="btn-primary w-full"> Visit a meeting </a>
       </li>

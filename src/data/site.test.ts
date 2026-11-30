@@ -3,6 +3,7 @@ import {
   club,
   meeting,
   costs,
+  membershipFees,
   links,
   benefits,
   meetingFormat,
@@ -81,6 +82,58 @@ describe("costs", () => {
     expect(costs.headline).toBe("Less than £12 a month");
     expect(costs.firstSixMonthsAmount).toBe("£80");
     expect(costs.firstSixMonthsNote).toMatch(/£80/);
+    expect(costs.scheduleHref).toBe("/membership");
+  });
+});
+
+describe("membershipFees", () => {
+  it("lists Dec-26 through Sep-27 without Oct or Nov rows", () => {
+    expect(membershipFees.rows.map((r) => r.month)).toEqual([
+      "Dec-26",
+      "Jan-27",
+      "Feb-27",
+      "Mar-27",
+      "Apr-27",
+      "May-27",
+      "Jun-27",
+      "Jul-27",
+      "Aug-27",
+      "Sep-27",
+    ]);
+    for (const row of membershipFees.rows) {
+      expect(row.month).not.toMatch(/^Oct-|^Nov-/);
+    }
+  });
+
+  it("matches spreadsheet totals for each joining month", () => {
+    expect(membershipFees.rows[0]).toMatchObject({
+      month: "Dec-26",
+      memberFee: "£100",
+      joiningFee: "£20",
+      roomFee: "£40",
+      total: "£160",
+    });
+    expect(membershipFees.rows[4]).toMatchObject({
+      month: "Apr-27",
+      memberFee: "£60",
+      total: "£104",
+    });
+    expect(membershipFees.rows[5]).toMatchObject({
+      month: "May-27",
+      memberFee: "£110",
+      total: "£174",
+    });
+  });
+
+  it("documents the non-member session fee", () => {
+    expect(membershipFees.guestFee.amount).toBe("£2");
+    expect(membershipFees.guestFee.note).toMatch(/£2 per person per session/);
+  });
+
+  it("uses hyphen-minus in explanatory copy", () => {
+    const blob = `${membershipFees.intro} ${membershipFees.totalsNote} ${membershipFees.guestFee.note}`;
+    expect(blob).not.toMatch(/[\u2013\u2014]/);
+    expect(blob).not.toMatch(/&mdash;|&ndash;/);
   });
 });
 
@@ -118,6 +171,7 @@ describe("content collections", () => {
     expect(meetingFormat.length).toBeGreaterThan(0);
     expect(faqs.length).toBeGreaterThan(0);
     expect(faqs.some((f) => f.a.includes("£80"))).toBe(true);
+    expect(faqs.some((f) => f.a.includes("£2 per person per session"))).toBe(true);
     expect(faqs.some((f) => f.a.includes("14 December"))).toBe(true);
     expect(faqs.some((f) => /Room\s*\d/i.test(f.a))).toBe(false);
   });
