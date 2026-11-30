@@ -79,9 +79,11 @@ describe("meeting", () => {
 
 describe("costs", () => {
   it("uses locked GBP framing", () => {
-    expect(costs.headline).toBe("Less than £12 a month");
+    expect(costs.headline).toBe("£14 a month");
     expect(costs.firstSixMonthsAmount).toBe("£80");
     expect(costs.firstSixMonthsNote).toMatch(/£80/);
+    expect(costs.firstSixMonthsNote).toMatch(/membership only|joining fee and room fee/i);
+    expect(costs.ongoingNote).toMatch(/£14/);
     expect(costs.scheduleHref).toBe("/membership");
   });
 });
@@ -171,6 +173,7 @@ describe("content collections", () => {
     expect(meetingFormat.length).toBeGreaterThan(0);
     expect(faqs.length).toBeGreaterThan(0);
     expect(faqs.some((f) => f.a.includes("£80"))).toBe(true);
+    expect(faqs.some((f) => f.a.includes("£14"))).toBe(true);
     expect(faqs.some((f) => f.a.includes("£2 per person per session"))).toBe(true);
     expect(faqs.some((f) => f.a.includes("14 December"))).toBe(true);
     expect(faqs.some((f) => /Room\s*\d/i.test(f.a))).toBe(false);

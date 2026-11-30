@@ -19,7 +19,7 @@ Astro + Tailwind. Content SSOT: `src/data/site.ts`. Docker multi-stage → nginx
 - Holiday break: last session 14 Dec → return 11 Jan
 - Open House marketing auto-hides from 17 Nov 2026 Europe/Gibraltar (`showOpenHouse` in `site.ts`)
 - Site-facing copy uses hyphen-minus `-`, not em dashes
-- Pricing: less than £12/month; £80 first 6 months; non-members £2/person/session; monthly joining schedule at `/membership` (Dec-26–Sep-27; no Oct/Nov rows)
+- Pricing: £14/month membership ongoing; £80 membership for first 6 months (joining fee and room fee separate); non-members £2/person/session; monthly joining schedule at `/membership` (Dec-26–Sep-27; no Oct/Nov rows)
 - Socials: Facebook + LinkedIn only (no Instagram / no Find-a-Club)
 - British English; brand colours from Toastmasters palette (dark blue, maroon, gold)
 - Primary brand mark: official Toastmasters International logo (`toastmasters-international.png`)

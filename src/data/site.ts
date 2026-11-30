@@ -73,11 +73,12 @@ export const meeting = {
 } as const;
 
 export const costs = {
-  headline: "Less than £12 a month",
+  headline: "£14 a month",
   firstSixMonthsAmount: "£80",
-  firstSixMonthsPeriod: "first 6 months",
-  firstSixMonthsNote: "£80 for your first 6 months as a new member.",
-  ongoingNote: "After that, membership works out to less than £12 a month.",
+  firstSixMonthsPeriod: "membership, first 6 months",
+  firstSixMonthsNote:
+    "£80 covers membership only for your first 6 months - joining fee and room fee are separate.",
+  ongoingNote: "After that, membership works out to £14 a month.",
   nonprofitNote:
     "Toastmasters is a registered non-profit. Every fee goes back into the programme, learning materials, and running the club - nobody profits.",
   scheduleHref: "/membership",
@@ -163,7 +164,7 @@ export const benefits = [
   },
   {
     title: "Real progress, fair cost",
-    body: "Weekly practice for less than £12 a month. Compare that to a single coaching session and the value becomes obvious.",
+    body: "Weekly practice for £14 a month. Compare that to a single coaching session and the value becomes obvious.",
     icon: "coin",
   },
 ] as const;
@@ -206,7 +207,7 @@ export const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "Less than £12 a month. New members pay £80 for the first 6 months. Non-members pay £2 per person per session. Toastmasters is a non-profit - fees cover materials and the cost of running the club.",
+    a: "Membership works out to £14 a month. New members pay £80 membership for the first 6 months - joining fee and room fee are separate. Non-members pay £2 per person per session. Toastmasters is a non-profit - fees cover materials and the cost of running the club.",
   },
   {
     q: "Do I have to commit for a long time?",
