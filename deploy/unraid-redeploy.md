@@ -156,13 +156,13 @@ Then point the Cloudflare Tunnel hostname `www.gibraltarspeakers.com` at `http:/
 
 ## What usually goes wrong
 
-| Symptom                      | Cause                                             | Fix                                           |
-| ---------------------------- | ------------------------------------------------- | --------------------------------------------- |
-| `git log` stuck at `8382f6e` | Never pulled latest `main`                        | `git fetch` + `git reset --hard origin/main`  |
-| No `site-version` in HTML    | Old image still running                           | `build --no-cache` + `up -d --force-recreate` |
-| Localhost good, www bad      | Tunnel / Cloudflare cache / bad token             | Check `gibspeakerscloudflare` logs; fix target or purge CF cache |
-| `gibspeakerscloudflare` exits | Missing or invalid `TUNNEL_TOKEN` in `.env`       | Set token; `docker compose up -d`             |
-| Open House still visible     | Expected until **17 Nov 2026** (Europe/Gibraltar) | Not a deploy bug                              |
+| Symptom                       | Cause                                             | Fix                                                              |
+| ----------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
+| `git log` stuck at `8382f6e`  | Never pulled latest `main`                        | `git fetch` + `git reset --hard origin/main`                     |
+| No `site-version` in HTML     | Old image still running                           | `build --no-cache` + `up -d --force-recreate`                    |
+| Localhost good, www bad       | Tunnel / Cloudflare cache / bad token             | Check `gibspeakerscloudflare` logs; fix target or purge CF cache |
+| `gibspeakerscloudflare` exits | Missing or invalid `TUNNEL_TOKEN` in `.env`       | Set token; `docker compose up -d`                                |
+| Open House still visible      | Expected until **17 Nov 2026** (Europe/Gibraltar) | Not a deploy bug                                                 |
 
 ---
 

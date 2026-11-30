@@ -32,10 +32,10 @@ docker compose up -d --build
 
 This starts:
 
-| Container               | Role                                      | Autostart          |
-| ----------------------- | ----------------------------------------- | ------------------ |
-| `gibraltar-speakers`    | nginx static site on host port 1212→8080  | `unless-stopped`   |
-| `gibspeakerscloudflare` | `cloudflare/cloudflared` tunnel connector | `unless-stopped`   |
+| Container               | Role                                      | Autostart        |
+| ----------------------- | ----------------------------------------- | ---------------- |
+| `gibraltar-speakers`    | nginx static site on host port 1212→8080  | `unless-stopped` |
+| `gibspeakerscloudflare` | `cloudflare/cloudflared` tunnel connector | `unless-stopped` |
 
 Check locally:
 
