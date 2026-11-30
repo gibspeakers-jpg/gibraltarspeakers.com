@@ -1,5 +1,5 @@
 ---
-import { costs } from "../data/site";
+import { costs, membershipFees } from "../data/site";
 ---
 
 <section id="pricing" class="section bg-cyan-700 text-white">
@@ -33,6 +33,15 @@ import { costs } from "../data/site";
         <p class="mt-4 text-sm text-slate-600">{costs.ongoingNote}</p>
       </article>
     </div>
+
+    <p class="mt-8 text-slate-100">
+      Guests: {membershipFees.guestFee.note}
+      {" "}
+      <a href={costs.scheduleHref} class="font-semibold text-happy underline hover:text-white">
+        {costs.scheduleLabel}
+      </a>
+      for the full month-by-month joining breakdown.
+    </p>
 
     <div class="mt-10 rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
       <p class="text-slate-100">

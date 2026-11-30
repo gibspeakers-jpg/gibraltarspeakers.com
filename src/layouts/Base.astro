@@ -8,10 +8,12 @@ import { version as siteVersion } from "../../package.json";
 interface Props {
   title?: string;
   description?: string;
+  /** Path for canonical URL, e.g. "/" or "/membership". */
+  path?: string;
 }
 
-const { title = seo.title, description = seo.description } = Astro.props;
-const canonical = `${siteUrl}/`;
+const { title = seo.title, description = seo.description, path = "/" } = Astro.props;
+const canonical = new URL(path, siteUrl).toString();
 
 const jsonLdOrganization = {
   "@context": "https://schema.org",

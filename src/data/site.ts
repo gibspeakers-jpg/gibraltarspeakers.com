@@ -80,6 +80,35 @@ export const costs = {
   ongoingNote: "After that, membership works out to less than £12 a month.",
   nonprofitNote:
     "Toastmasters is a registered non-profit. Every fee goes back into the programme, learning materials, and running the club - nobody profits.",
+  scheduleHref: "/membership",
+  scheduleLabel: "Monthly joining costs",
+} as const;
+
+/** Joining-month fee schedule (Dec-26 through Sep-27). Oct/Nov rows omitted. */
+export const membershipFees = {
+  title: "Membership costs",
+  eyebrow: "Fees",
+  intro:
+    "Membership is paid in six-month periods. The table below shows the total to join in each month - member fee, joining fee, and room fee combined.",
+  totalsNote:
+    "Each total is for joining that month: member fee + joining fee + room fee. Fees cover materials and the cost of running the club.",
+  guestFee: {
+    amount: "£2",
+    per: "per person per session",
+    note: "Non-members pay £2 per person per session.",
+  },
+  rows: [
+    { month: "Dec-26", memberFee: "£100", joiningFee: "£20", roomFee: "£40", total: "£160" },
+    { month: "Jan-27", memberFee: "£90", joiningFee: "£20", roomFee: "£36", total: "£146" },
+    { month: "Feb-27", memberFee: "£80", joiningFee: "£20", roomFee: "£32", total: "£132" },
+    { month: "Mar-27", memberFee: "£70", joiningFee: "£20", roomFee: "£28", total: "£118" },
+    { month: "Apr-27", memberFee: "£60", joiningFee: "£20", roomFee: "£24", total: "£104" },
+    { month: "May-27", memberFee: "£110", joiningFee: "£20", roomFee: "£44", total: "£174" },
+    { month: "Jun-27", memberFee: "£100", joiningFee: "£20", roomFee: "£40", total: "£160" },
+    { month: "Jul-27", memberFee: "£90", joiningFee: "£20", roomFee: "£36", total: "£146" },
+    { month: "Aug-27", memberFee: "£80", joiningFee: "£20", roomFee: "£32", total: "£132" },
+    { month: "Sep-27", memberFee: "£70", joiningFee: "£20", roomFee: "£28", total: "£118" },
+  ],
 } as const;
 
 export const links = {
@@ -177,7 +206,7 @@ export const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "Less than £12 a month. New members pay £80 for the first 6 months. Toastmasters is a non-profit - fees cover materials and the cost of running the club.",
+    a: "Less than £12 a month. New members pay £80 for the first 6 months. Non-members pay £2 per person per session. Toastmasters is a non-profit - fees cover materials and the cost of running the club.",
   },
   {
     q: "Do I have to commit for a long time?",
