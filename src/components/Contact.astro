@@ -1,6 +1,6 @@
 ---
 import SocialRow from "./SocialRow.astro";
-import { links } from "../data/site";
+import { links, showHolidayBanner, holidayBreak } from "../data/site";
 ---
 
 <section id="contact" class="section bg-white">
@@ -9,8 +9,19 @@ import { links } from "../data/site";
       <p class="section-eyebrow">Contact &amp; visit</p>
       <h2 class="section-heading">Guests are welcome - always.</h2>
       <p class="mt-4 text-lg text-slate-600">
-        Come and check us out, no strings attached. Email us or join our WhatsApp community - we are
-        happy to help you plan your first visit.
+        {
+          showHolidayBanner ? (
+            <>
+              Come and check us out from {holidayBreak.resumeLabel}, no strings attached. Email us
+              or join our WhatsApp community - we are happy to help you plan your first visit.
+            </>
+          ) : (
+            <>
+              Come and check us out, no strings attached. Email us or join our WhatsApp community -
+              we are happy to help you plan your first visit.
+            </>
+          )
+        }
       </p>
     </div>
 
@@ -19,7 +30,19 @@ import { links } from "../data/site";
         <p class="text-sm font-semibold uppercase tracking-widest text-maroon">Email</p>
         <h3 class="mt-2 font-display text-xl font-bold text-slate-900">Email us</h3>
         <p class="mt-2 text-slate-600">
-          Tell us you&rsquo;d like to visit - we&rsquo;ll confirm the next meeting and welcome you.
+          {
+            showHolidayBanner ? (
+              <>
+                Tell us you&rsquo;d like to visit from {holidayBreak.resumeLabel} - we&rsquo;ll
+                welcome you then.
+              </>
+            ) : (
+              <>
+                Tell us you&rsquo;d like to visit - we&rsquo;ll confirm the next meeting and welcome
+                you.
+              </>
+            )
+          }
         </p>
         <p class="mt-3 text-sm text-slate-500">{links.email.display}</p>
       </a>

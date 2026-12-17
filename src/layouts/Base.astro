@@ -1,8 +1,9 @@
 ---
 import "../styles/global.css";
+import HolidayBanner from "../components/HolidayBanner.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { club, meeting, links, seo, siteUrl } from "../data/site";
+import { club, meeting, links, seo, siteUrl, showHolidayBanner } from "../data/site";
 import { version as siteVersion } from "../../package.json";
 
 interface Props {
@@ -120,6 +121,7 @@ const jsonLdEvent = {
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {showHolidayBanner && <HolidayBanner />}
     <Nav />
     <main id="main">
       <slot />

@@ -1,5 +1,5 @@
 ---
-import { links, meeting } from "../data/site";
+import { links, meeting, showHolidayBanner, holidayBreak } from "../data/site";
 ---
 
 <section id="how-to-join" class="section bg-maroon text-white">
@@ -55,11 +55,25 @@ import { links, meeting } from "../data/site";
             class="flex h-10 w-10 items-center justify-center rounded-full bg-happy text-lg font-bold text-slate-900"
             >2</span
           >
-          <h3 class="font-display text-xl font-bold text-white">Come along on a Monday</h3>
+          <h3 class="font-display text-xl font-bold text-white">
+            {showHolidayBanner ? "Come along from 11 January" : "Come along on a Monday"}
+          </h3>
         </div>
         <p class="mt-4 text-slate-100">
-          We meet <strong class="text-happy">every Monday</strong> at
-          {meeting.startTimeLabel}, {meeting.venueName}.
+          {
+            showHolidayBanner ? (
+              <>
+                We resume <strong class="text-happy">{holidayBreak.resumeLabel}</strong> at{" "}
+                {meeting.startTimeLabel}, {meeting.venueName}, then meet every Monday. No meetings
+                at the venue before then.
+              </>
+            ) : (
+              <>
+                We meet <strong class="text-happy">every Monday</strong> at {meeting.startTimeLabel}
+                , {meeting.venueName}.
+              </>
+            )
+          }
           <a
             href={links.whatsappCommunity.href}
             rel="noopener"

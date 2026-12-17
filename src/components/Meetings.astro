@@ -1,21 +1,51 @@
 ---
-import { meeting, links } from "../data/site";
+import { meeting, links, showHolidayBanner, holidayBreak } from "../data/site";
 ---
 
 <section id="meetings" class="section bg-white">
   <div class="container mx-auto max-w-6xl">
     <div class="max-w-2xl">
       <p class="section-eyebrow">Meetings</p>
-      <h2 class="section-heading">{meeting.cadence}, {meeting.startTimeLabel}.</h2>
+      <h2 class="section-heading">
+        {
+          showHolidayBanner
+            ? `Back ${holidayBreak.resumeLabel}, ${meeting.startTimeLabel}.`
+            : `${meeting.cadence}, ${meeting.startTimeLabel}.`
+        }
+      </h2>
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div class="space-y-5">
+        {
+          showHolidayBanner && (
+            <div class="rounded-2xl border border-maroon/40 bg-maroon/5 p-6">
+              <h3 class="font-display text-xl font-bold text-slate-900">Currently closed</h3>
+              <p class="mt-2 text-slate-700">{holidayBreak.bannerText}</p>
+            </div>
+          )
+        }
+
         <div class="rounded-2xl border border-slate-200 p-6">
           <h3 class="font-display text-xl font-bold text-slate-900">When</h3>
           <p class="mt-2 text-slate-600">
-            <strong>{meeting.cadence} at {meeting.startTimeLabel}</strong> - we aim to start promptly.
-            Please try to arrive by <strong>{meeting.arriveByLabel}</strong>.
+            {
+              showHolidayBanner ? (
+                <>
+                  Meetings resume <strong>{holidayBreak.resumeLabel}</strong> at{" "}
+                  <strong>{meeting.startTimeLabel}</strong>, then every Monday - we aim to start
+                  promptly. Please try to arrive by <strong>{meeting.arriveByLabel}</strong>.
+                </>
+              ) : (
+                <>
+                  <strong>
+                    {meeting.cadence} at {meeting.startTimeLabel}
+                  </strong>{" "}
+                  - we aim to start promptly. Please try to arrive by{" "}
+                  <strong>{meeting.arriveByLabel}</strong>.
+                </>
+              )
+            }
           </p>
           <p class="mt-2 text-slate-600">{meeting.durationLabel}.</p>
         </div>
