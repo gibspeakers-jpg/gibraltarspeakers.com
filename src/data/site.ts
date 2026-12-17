@@ -16,6 +16,7 @@ export const club = {
   area: "1",
   division: "E",
   tagline: "Where Leaders Are Made",
+  /** Default visit note when the club is meeting as usual. */
   statusNote:
     "Email us to visit any Monday evening - or join our WhatsApp community for the latest meeting info.",
 } as const;
@@ -51,6 +52,29 @@ export function isOpenHouseVisible(now = new Date()): boolean {
 
 export const showOpenHouse = isOpenHouseVisible();
 
+/**
+ * Winter holiday closure. Banner is visible through end of bannerVisibleUntil
+ * (Europe/Gibraltar calendar) and hides from resumeDate - meetings resume that Monday.
+ */
+export const holidayBreak = {
+  lastMeetingLabel: "Monday 14 December 2026",
+  resumeLabel: "Monday 11 January 2027",
+  /** First Gibraltar calendar day meetings resume (banner hidden from this date). */
+  resumeDate: "2027-01-11",
+  /** Inclusive last calendar day the top banner is shown (Europe/Gibraltar). */
+  bannerVisibleUntil: "2027-01-10",
+  bannerText:
+    "Club closed - no meetings until Monday 11 January 2027. Meetings resume that evening at the usual time.",
+  summary: "Last meeting of the year: Monday 14 December 2026. We return Monday 11 January 2027.",
+} as const;
+
+/** Top closure banner stays visible through end of bannerVisibleUntil (Gibraltar calendar). */
+export function isHolidayBannerVisible(now = new Date()): boolean {
+  return gibraltarCalendarDate(now) <= holidayBreak.bannerVisibleUntil;
+}
+
+export const showHolidayBanner = isHolidayBannerVisible();
+
 export const meeting = {
   cadence: "Every Monday",
   day: "Monday",
@@ -65,7 +89,7 @@ export const meeting = {
   addressLine: "Line Wall Road, Gibraltar GX11 1AA",
   latestInfoNote: "Join our WhatsApp community for the latest meeting info.",
   geo: { latitude: 36.1408, longitude: -5.3536 },
-  holidayBreak: "Last meeting of the year: Monday 14 December. We return Monday 11 January.",
+  holidayBreak: holidayBreak.summary,
   mapEmbedSrc:
     "https://maps.google.com/maps?q=Kings%20Bastion%20Leisure%20Centre%2C%20Line%20Wall%20Road%2C%20Gibraltar&z=16&output=embed",
   directionsUrl:
@@ -199,7 +223,9 @@ export const faqs = [
   },
   {
     q: "When and where do you meet?",
-    a: "Every Monday at 7:00 PM at Kings Bastion Leisure Centre, Line Wall Road. Guests are welcome - join our WhatsApp community for the latest meeting info, or email info@gibraltarspeakers.com so we know you are coming.",
+    a: showHolidayBanner
+      ? "We normally meet every Monday at 7:00 PM at Kings Bastion Leisure Centre, Line Wall Road. We are closed until Monday 11 January 2027 - no meetings at the venue before then. Guests are welcome from then - join our WhatsApp community for the latest meeting info, or email info@gibraltarspeakers.com."
+      : "Every Monday at 7:00 PM at Kings Bastion Leisure Centre, Line Wall Road. Guests are welcome - join our WhatsApp community for the latest meeting info, or email info@gibraltarspeakers.com so we know you are coming.",
   },
   {
     q: "What language are meetings in?",
@@ -215,7 +241,7 @@ export const faqs = [
   },
   {
     q: "Do you meet over the holidays?",
-    a: "Our last meeting of the year is Monday 14 December. We return Monday 11 January.",
+    a: "Our last meeting of the year is Monday 14 December 2026. We return Monday 11 January 2027.",
   },
   {
     q: "What is Pathways?",
@@ -250,11 +276,19 @@ const seoKeywordsBase = [
   "Gibraltar Speakers Toastmasters",
 ] as const;
 
+function seoDescription(): string {
+  if (showHolidayBanner) {
+    return "Gibraltar's English-speaking Toastmasters club. Closed until Monday 11 January 2027 - meetings resume then at Kings Bastion. First visit free.";
+  }
+  if (showOpenHouse) {
+    return "Gibraltar's English-speaking Toastmasters club. Every Monday 7 PM at Kings Bastion. Open House 16 November 2026. First visit free.";
+  }
+  return "Gibraltar's English-speaking Toastmasters club. Every Monday 7 PM at Kings Bastion. First visit free.";
+}
+
 export const seo = {
   title: "Gibraltar Speakers Toastmasters - Public Speaking & Leadership Club",
-  description: showOpenHouse
-    ? "Gibraltar's English-speaking Toastmasters club. Every Monday 7 PM at Kings Bastion. Open House 16 November 2026. First visit free."
-    : "Gibraltar's English-speaking Toastmasters club. Every Monday 7 PM at Kings Bastion. First visit free.",
+  description: seoDescription(),
   keywords: showOpenHouse
     ? [...seoKeywordsBase, "Open House Toastmasters Gibraltar"]
     : [...seoKeywordsBase],

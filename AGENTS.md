@@ -16,7 +16,7 @@ Astro + Tailwind. Content SSOT: `src/data/site.ts`. Docker multi-stage → nginx
 ## Locked meeting facts
 
 - Every Monday 19:00 · Kings Bastion Leisure Centre, Line Wall Road (no room number; WhatsApp for latest info)
-- Holiday break: last session 14 Dec → return 11 Jan
+- Holiday break: last session 14 Dec 2026 → return 11 Jan 2027; top banner auto-hides from 11 Jan 2027 Europe/Gibraltar (`showHolidayBanner` / `holidayBreak` in `site.ts`)
 - Open House marketing auto-hides from 17 Nov 2026 Europe/Gibraltar (`showOpenHouse` in `site.ts`)
 - Site-facing copy uses hyphen-minus `-`, not em dashes
 - Pricing: £14/month membership ongoing; £80 membership for first 6 months (joining fee and room fee separate); non-members £2/person/session; monthly joining schedule at `/membership` (Dec-26–Sep-27; no Oct/Nov rows)

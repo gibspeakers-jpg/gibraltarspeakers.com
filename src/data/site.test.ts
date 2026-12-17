@@ -14,6 +14,9 @@ import {
   openHouse,
   isOpenHouseVisible,
   showOpenHouse,
+  holidayBreak,
+  isHolidayBannerVisible,
+  showHolidayBanner,
 } from "./site";
 
 const httpUrl = /^https?:\/\/\S+$/;
@@ -64,11 +67,31 @@ describe("meeting", () => {
     expect(meeting.durationLabel).toMatch(/about an hour/i);
   });
 
-  it("documents Dec/Jan holiday break", () => {
-    expect(meeting.holidayBreak).toMatch(/14 December/);
-    expect(meeting.holidayBreak).toMatch(/11 January/);
+  it("documents Dec/Jan holiday break with years", () => {
+    expect(meeting.holidayBreak).toMatch(/14 December 2026/);
+    expect(meeting.holidayBreak).toMatch(/11 January 2027/);
+  });
+});
+
+describe("holidayBreak", () => {
+  it("names resume Monday 11 January 2027 and banner copy", () => {
+    expect(holidayBreak.resumeLabel).toBe("Monday 11 January 2027");
+    expect(holidayBreak.resumeDate).toBe("2027-01-11");
+    expect(holidayBreak.bannerVisibleUntil).toBe("2027-01-10");
+    expect(holidayBreak.bannerText).toMatch(/Club closed/i);
+    expect(holidayBreak.bannerText).toMatch(/11 January 2027/);
+    expect(holidayBreak.bannerText).not.toMatch(/[\u2013\u2014]/);
   });
 
+  it("is visible through 10 Jan 2027 Europe/Gibraltar and hidden from 11 Jan", () => {
+    expect(isHolidayBannerVisible(new Date("2026-12-17T12:00:00+01:00"))).toBe(true);
+    expect(isHolidayBannerVisible(new Date("2027-01-10T23:30:00+01:00"))).toBe(true);
+    expect(isHolidayBannerVisible(new Date("2027-01-11T00:00:00+01:00"))).toBe(false);
+    expect(isHolidayBannerVisible(new Date("2027-01-11T12:00:00+01:00"))).toBe(false);
+  });
+});
+
+describe("meeting geo", () => {
   it("has geo coordinates for Gibraltar", () => {
     expect(meeting.geo.latitude).toBeGreaterThan(36);
     expect(meeting.geo.latitude).toBeLessThan(37);
@@ -175,8 +198,12 @@ describe("content collections", () => {
     expect(faqs.some((f) => f.a.includes("£80"))).toBe(true);
     expect(faqs.some((f) => f.a.includes("£14"))).toBe(true);
     expect(faqs.some((f) => f.a.includes("£2 per person per session"))).toBe(true);
-    expect(faqs.some((f) => f.a.includes("14 December"))).toBe(true);
+    expect(faqs.some((f) => f.a.includes("14 December 2026"))).toBe(true);
+    expect(faqs.some((f) => f.a.includes("11 January 2027"))).toBe(true);
     expect(faqs.some((f) => /Room\s*\d/i.test(f.a))).toBe(false);
+    if (showHolidayBanner) {
+      expect(faqs.some((f) => f.a.includes("closed until Monday 11 January 2027"))).toBe(true);
+    }
   });
 
   it("site-facing strings use hyphen-minus, not em dashes", () => {
@@ -188,6 +215,8 @@ describe("content collections", () => {
       seo.description,
       club.statusNote,
       meeting.latestInfoNote,
+      holidayBreak.bannerText,
+      holidayBreak.summary,
       openHouse.blurb,
       openHouse.timeLabel,
     ].join("\n");
@@ -208,9 +237,12 @@ describe("nav", () => {
 describe("seo", () => {
   it("has required SEO fields", () => {
     expect(seo.title).toMatch(/Gibraltar/);
-    expect(seo.description).toMatch(/Monday/);
+    expect(seo.description).toMatch(/Monday|January/);
     expect(seo.locale).toBe("en_GB");
-    if (showOpenHouse) {
+    if (showHolidayBanner) {
+      expect(seo.description).toMatch(/Closed until Monday 11 January 2027/i);
+      expect(seo.description).not.toMatch(/Open House/);
+    } else if (showOpenHouse) {
       expect(seo.description).toMatch(/Open House/);
     } else {
       expect(seo.description).not.toMatch(/Open House/);
